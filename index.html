@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPG to PNG Converter - Free Online Tool</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        input { margin: 20px 0; }
+        #downloadBtn { display: none; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JPG to PNG Converter</h1>
+        <p>Convert your images locally for better privacy.</p>
+        <input type="file" id="upload" accept="image/jpeg">
+        <br>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <a id="downloadBtn">Download PNG</a>
+        <hr>
+        <p>Looking for more tools? <a href="https://creotiv.com" target="_blank">Visit Creotiv.com</a></p>
+    </div>
+
+    <script>
+        const upload = document.getElementById('upload');
+        const canvas = document.getElementById('canvas');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        upload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = (event) => {
+                const img = new Image();
+                img.src = event.target.result;
+                img.onload = () => {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    const pngUrl = canvas.toDataURL('image/png');
+                    downloadBtn.href = pngUrl;
+                    downloadBtn.download = 'creotiv-converted-image.png';
+                    downloadBtn.style.display = 'inline-block';
+                    downloadBtn.innerText = 'Download PNG Now';
+                };
+            };
+        });
+    </script>
+</body>
+</html>
